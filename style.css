@@ -1,6 +1,6 @@
 :root{
   --bg:#f2f6f8; --surface:#ffffff; --ink:#0f2233; --muted:#4d6173;
-  --line:#d3dde4; --accent:#0b6e78; --signal:#b4690e;
+  --line:#d3dde4; --accent:#1f5fbf; --signal:#b4690e;
   --sans:"Instrument Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
   --mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
 }
