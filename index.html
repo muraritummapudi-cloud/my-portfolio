@@ -3,101 +3,113 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Murari Tummapudi – Splunk Administrator &amp; Observability Engineer</title>
-<meta name="description" content="Splunk administrator and observability engineer with 3+ years of experience in enterprise monitoring and data onboarding.">
+<title>Murari Tummapudi – Splunk &amp; Observability Engineer</title>
+<meta name="description" content="Splunk administrator and observability engineer: data onboarding, ITSI, enterprise monitoring.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <header class="top">
   <a class="brand" href="#top">Murari Tummapudi</a>
-  <nav aria-label="Main">
-    <a href="#about">About</a>
-    <a href="#skills">Skills</a>
-    <a href="#experience">Experience</a>
-    <a href="#projects">Projects</a>
-    <a href="#education">Education</a>
-    <a href="#contact">Contact</a>
-  </nav>
+  <nav aria-label="Main"><a href="#about">About</a><a href="#pipeline">Pipeline</a><a href="#noise">Alert noise</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#contact">Contact</a></nav>
 </header>
 
 <main id="top">
   <section class="hero">
-    <div class="search" role="img" aria-label="Splunk-style search showing Murari's role, experience and focus">
-      <div class="query"><span class="k">index</span>=portfolio <span class="k">name</span>="Murari Tummapudi" | <span class="k">table</span> role, experience, focus</div>
-      <table>
-        <thead><tr><th>role</th><th>experience</th><th>focus</th></tr></thead>
-        <tbody><tr>
-          <td>Splunk Administrator</td>
-          <td>3+ years</td>
-          <td>Observability, ITSI, data onboarding</td>
-        </tr></tbody>
-      </table>
+    <div class="hero-text">
+      <p class="status"><span class="dot"></span>Splunk Administrator | Splunk Developer | Observability Engineer</p>
+      <h1>I turn noisy telemetry into signal.</h1>
+      <p class="lede">3+ years running Splunk platforms, onboarding data from servers, networks, databases and clouds, and cutting alert noise with ITSI.</p>
+      <p class="actions"><a class="btn" href="#contact">Get in touch</a><a class="btn ghost" href="https://linkedin.com/in/muraritummapudi">LinkedIn</a></p>
     </div>
-    <h1>I keep large monitoring environments healthy and the alerts meaningful.</h1>
-    <p class="lede">Software Engineer at HCLSoftware. I run Splunk platforms, onboard data from almost any source, and cut alert noise with ITSI.</p>
-    <p class="actions"><a class="btn" href="#contact">Get in touch</a> <a class="btn ghost" href="https://linkedin.com/in/muraritummapudi">LinkedIn</a></p>
+    <div class="term" aria-label="Simulated live log stream" role="img">
+      <div class="term-bar"><i></i><i></i><i></i><span>index=portfolio | live tail</span></div>
+      <div class="term-body" id="logs"></div>
+    </div>
   </section>
 
   <section id="about">
     <h2>About</h2>
-    <p>I have 3+ years of experience in Splunk administration, observability, enterprise monitoring and data onboarding. My day-to-day covers Splunk Enterprise, Splunk IT Service Intelligence (ITSI), Universal Forwarder and Deployment Server management, SPL, dashboards and alerting.</p>
-    <p>I also work across Kubernetes, AWS, Azure, database monitoring, Syslog, SNMP, Splunk Observability Cloud and OpenTelemetry, and I automate repetitive operations with shell scripting.</p>
+    <div class="about">
+      <p>Software Engineer at HCLSoftware with 3+ years of experience in Splunk administration, observability, enterprise monitoring and data onboarding. Skilled in Splunk Enterprise, Splunk IT Service Intelligence (ITSI), Universal Forwarder deployment, Deployment Server management, SPL, dashboards, alerting, Kubernetes monitoring, AWS and Azure monitoring, database monitoring, Syslog, SNMP, Splunk Observability Cloud, OpenTelemetry (OTel), Linux administration and data ingestion troubleshooting.</p>
+      <p>Experienced in developing correlation searches, event policies, dashboards, detectors and automation using shell scripting.</p>
+    </div>
+    <h3 class="dom-h">Monitoring domains</h3>
+    <ul class="domains">
+      <li>Infrastructure</li><li>Logs</li><li>Applications</li><li>Network devices</li><li>Cloud platforms</li><li>Databases</li>
+    </ul>
+  </section>
+
+  <section id="pipeline">
+    <h2>From raw data to resolved incident</h2>
+    <p class="sub">The path I build and maintain, end to end.</p>
+    <ol class="flow">
+      <li><h3>Sources</h3><p>Syslog, SNMP, AWS, Azure, Kubernetes, databases, network devices</p></li>
+      <li><h3>Onboarding</h3><p>Universal and Heavy Forwarders, scripted inputs, REST APIs, OpenTelemetry</p></li>
+      <li><h3>Platform</h3><p>Indexers, search heads, deployment server, deployer, clusters</p></li>
+      <li><h3>Insight</h3><p>SPL, dashboards, detectors, alerts in Splunk and Observability Cloud</p></li>
+      <li><h3>ITSI</h3><p>Correlation searches, event policies, episodes</p></li>
+      <li><h3>ServiceNow</h3><p>Incidents created, resolved and reopened automatically</p></li>
+    </ol>
+  </section>
+
+  <section id="noise">
+    <h2>Alert noise, before and after</h2>
+    <p class="sub">An illustration of what ITSI event policies do: many related alerts become a few episodes.</p>
+    <div class="noise-ctl" role="group" aria-label="View mode">
+      <button class="on" data-mode="raw" aria-pressed="true">Raw alerts</button>
+      <button data-mode="grouped" aria-pressed="false">After ITSI</button>
+      <span id="noise-count" aria-live="polite">30 alerts</span>
+    </div>
+    <div id="noise-view" class="noise-view"></div>
+  </section>
+
+  <section id="experience">
+    <h2>Experience</h2>
+    <div class="job">
+      <div><h3>Software Engineer</h3><p class="meta">HCLSoftware</p><p class="meta">Splunk administration, observability, enterprise monitoring</p></div>
+      <ul>
+        <li>Managed scalable Splunk environments involving indexers, search heads, deployment servers, Universal Forwarders, deployers, and cluster management.</li>
+        <li>Supported Splunk Observability Cloud for infrastructure, application, and service monitoring, including dashboards, alerts, detectors, and operational visibility.</li>
+        <li>Integrated monitoring and event data from Syslog, SNMP, AWS, Azure, Kubernetes, ServiceNow, SolarWinds, Meraki, and Veeam.</li>
+        <li>Onboarded logs and telemetry from servers, network devices, operating systems, databases, applications, and cloud platforms using Universal/Heavy Forwarders, scripted inputs, and REST APIs.</li>
+        <li>Supported database, infrastructure, application, and network monitoring through centralized log analysis, validation, alerting, and troubleshooting of data ingestion issues.</li>
+        <li>Customized YAML-based configurations and data collection settings to support monitoring integrations and environment-specific requirements.</li>
+        <li>Created Splunk ITSI correlation searches, event policies, and episodes to reduce alert noise and automate incident creation, resolution, and reopening through ServiceNow.</li>
+        <li>Developed SPL searches, dashboards, and visualizations using field extractions, lookups, macros, and data models; applied search optimization to improve operational insights and query performance.</li>
+        <li>Automated monitoring and operational tasks using shell scripting to support reliable monitoring and system performance.</li>
+      </ul>
+    </div>
   </section>
 
   <section id="skills">
     <h2>Skills</h2>
     <dl class="skills">
-      <dt>Splunk</dt><dd>Splunk Enterprise, ITSI, Universal Forwarder, Deployment Server, Deployer, indexers, search heads, SPL, dashboards, alerts, reporting</dd>
-      <dt>Observability</dt><dd>Splunk Observability Cloud, OpenTelemetry (OTel), infrastructure, application and service monitoring</dd>
-      <dt>Integrations</dt><dd>Syslog, SNMP, AWS, Azure, Kubernetes, ServiceNow, SolarWinds, Meraki, Veeam</dd>
-      <dt>Data onboarding</dt><dd>Universal and Heavy Forwarders, scripted inputs, REST API, log and telemetry onboarding. Cribl Certified User</dd>
-      <dt>Configuration</dt><dd>YAML configuration, data collection settings, field extractions, lookups, macros, data models</dd>
-      <dt>Systems</dt><dd>Linux, Windows Server, Python, shell scripting</dd>
-      <dt>Cloud and IaC</dt><dd>AWS, Terraform</dd>
+      <dt>Splunk</dt><dd><b>Splunk Enterprise</b><b>Splunk ITSI</b><b>Universal Forwarder</b><b>Deployment Server</b><b>Deployer</b><b>Indexers</b><b>Search Heads</b><b>SPL</b><b>Dashboards</b><b>Alerts</b><b>Reporting</b></dd>
+      <dt>Observability</dt><dd><b>Splunk Observability Cloud</b><b>OpenTelemetry (OTel)</b><b>Infrastructure monitoring</b><b>Application monitoring</b><b>Service monitoring</b></dd>
+      <dt>Integrations</dt><dd><b>Syslog</b><b>SNMP</b><b>AWS</b><b>Azure</b><b>Kubernetes</b><b>ServiceNow</b><b>SolarWinds</b><b>Meraki</b><b>Veeam</b></dd>
+      <dt>Onboarding</dt><dd><b>Universal Forwarder</b><b>Heavy Forwarder</b><b>Scripted inputs</b><b>REST API</b><b>Log and telemetry onboarding</b><b>Cribl Certified User</b></dd>
+      <dt>Configuration</dt><dd><b>YAML configuration</b><b>Data collection settings</b><b>Field extractions</b><b>Lookups</b><b>Macros</b><b>Data models</b></dd>
+      <dt>Systems</dt><dd><b>Linux</b><b>Windows Server</b><b>Python</b><b>Shell scripting</b></dd>
+      <dt>Cloud and IaC</dt><dd><b>AWS</b><b>Terraform</b></dd>
     </dl>
-  </section>
-
-  <section id="experience">
-    <h2>Experience</h2>
-    <article>
-      <h3>Software Engineer, HCLSoftware</h3>
-      <p class="meta">Splunk administration, observability and enterprise monitoring</p>
-      <ul>
-        <li>Managed scalable Splunk environments: indexers, search heads, deployment servers, Universal Forwarders, deployers and cluster management.</li>
-        <li>Supported Splunk Observability Cloud with dashboards, alerts and detectors for infrastructure, application and service monitoring.</li>
-        <li>Integrated monitoring and event data from Syslog, SNMP, AWS, Azure, Kubernetes, ServiceNow, SolarWinds, Meraki and Veeam.</li>
-        <li>Onboarded logs and telemetry from servers, network devices, databases, applications and cloud platforms using forwarders, scripted inputs and REST APIs.</li>
-        <li>Troubleshot data ingestion issues and validated alerting across database, infrastructure, application and network monitoring.</li>
-        <li>Customized YAML-based configurations and data collection settings for environment-specific integrations.</li>
-        <li>Built ITSI correlation searches, event policies and episodes to reduce alert noise and automate incident creation, resolution and reopening in ServiceNow.</li>
-        <li>Developed optimized SPL searches and dashboards using field extractions, lookups, macros and data models.</li>
-        <li>Automated monitoring and operational tasks with shell scripting.</li>
-      </ul>
-    </article>
-  </section>
-  
-  <section id="projects">
-    <h2>Projects</h2>
-    <p>Add a short description of a project here.</p>
   </section>
 
   <section id="education">
     <h2>Education</h2>
-    <p><strong>M.Tech, Artificial Intelligence &amp; Data Science</strong> (2023)<br>SASTRA Deemed University, Thanjavur, Tamil Nadu</p>
-    <p><strong>B.Tech, Computer Science and Engineering</strong><br>Universal College of Engineering &amp; Technology, Guntur, Andhra Pradesh</p>
+    <p><strong>M.Tech, Artificial Intelligence &amp; Data Science</strong>, 2023<br>SASTRA Deemed University, Thanjavur</p>
+    <p><strong>B.Tech, Computer Science and Engineering</strong><br>Universal College of Engineering &amp; Technology, Guntur</p>
   </section>
 
-  <section id="contact">
-    <h2>Contact</h2>
-    <p>Open to conversations about Splunk, observability and monitoring work.</p>
-    <p><a href="mailto:muraritummapudi@gmail.com">muraritummapudi@gmail.com</a><br>
-    <a href="https://linkedin.com/in/muraritummapudi">linkedin.com/in/muraritummapudi</a></p>
+  <section id="contact" class="contact">
+    <h2>Let’s talk monitoring.</h2>
+    <p class="sub">Open to conversations about Splunk, observability and data onboarding.</p>
+    <p class="actions"><a class="btn" href="mailto:muraritummapudi@gmail.com">muraritummapudi@gmail.com</a><a class="btn ghost" href="tel:+919182439144">+91 9182439144</a><a class="btn ghost" href="https://linkedin.com/in/muraritummapudi">linkedin.com/in/muraritummapudi</a></p>
   </section>
 </main>
-
 <footer>© 2026 Murari Tummapudi</footer>
+<script src="script.js"></script>
 </body>
 </html>
